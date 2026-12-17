@@ -1,0 +1,24 @@
+# Copy to memfix.toml or pass --config. memfix.toml is gitignored.
+# Precedence: CLI flags, then environment, then this file, then defaults.
+#
+# MEMFIX_STATE          overrides state_dir
+# MEMFIX_SCAN_ROOTS     overrides scan_roots (os.pathsep-separated)
+# MEMFIX_CONFIG         path to this file when --config is omitted
+# MEMFIX_AGENTS_DIR     optional roster directory
+
+state_dir = "state"
+
+# Directories walked by --audit and --recover. There is no built-in
+# temporary-directory root; add only paths you intend to read.
+scan_roots = ["."]
+
+# Optional. When unset, audits use files found under scan_roots only.
+# agents_dir = "agents"
+
+[thresholds]
+# hard: a fact at or above this length hard-fails (default 500, so <= 499 passes)
+hard = 500
+# warn: inclusive start of the audit column warn_480_499 (default 480)
+warn = 480
+# target: proposal limit and the lint warning floor (default 450, so 451-499 warns)
+target = 450

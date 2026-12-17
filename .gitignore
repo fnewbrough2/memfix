@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+
+# Local config
+memfix.toml
+
+# Runtime state. Never commit capture logs, audit output, or backups.
+state/
+captures/
+archive/
+history.csv
+latest.json
+*.bak-*
+
+# JSONL capture and export logs anywhere except committed synthetic fixtures.
+*.jsonl
+!tests/fixtures/*.jsonl
+!tests/fixtures/**/*.jsonl
